@@ -384,11 +384,29 @@ A model service can read part of a prompt from its cache and write another part 
 |----------|-----------|
 | `cachedTokens` | Prompt tokens read from the cache. |
 | `cacheWriteTokens` | Prompt tokens written to the cache. A token counted here **MUST NOT** be counted in `cachedTokens`. |
-| `cacheWriteTokensByTtl` | `cacheWriteTokens` split by how long the service keeps the entry. Keys are durations such as `5m`, `30m`, or `1h`. |
+| `cacheWriteTokensByTtl` | `cacheWriteTokens` split by how long the service keeps the entry. Keys are [cache lifetimes](#cache-lifetimes). |
 
 - When the model service reports how many tokens it wrote to its cache, the provider **SHOULD** set `cacheWriteTokens`, and **SHOULD** set `cacheWriteTokensByTtl` when the service reports the lifetimes.
 - When the service does not report the count, the provider **MUST** omit `cacheWriteTokens` rather than estimate it.
-- A runtime that calculates cost **MUST** price each prompt token once: as a cache read, as a cache write, or as ordinary input. Writes with no known price cost the input price.
+- A runtime that calculates cost **MUST** price each prompt token once: as a cache read, as a cache write, or as ordinary input.
+
+#### Cache Lifetimes
+
+A cache lifetime is a positive integer without leading zeros, followed by one unit: `s`, `m`, `h`, or `d` (24 hours). It **MUST** use the largest unit that gives an integer, so one hour is `1h`, and `60m` is invalid. Two lifetimes are equal only when their strings are identical. The keys of `cacheWriteTokensByTtl` and the `ttl` of a cache write price both use this form.
+
+#### Cache Write Prices
+
+`cacheWrites` in the usage pricing lists the price of each lifetime. The first entry is the price of the service's default lifetime. An entry without `ttl` prices every write, and **MUST** be the only entry.
+
+A runtime that calculates cost from provider-reported pricing **MUST** price cache writes as follows:
+
+1. Tokens with a reported lifetime use the entry whose `ttl` equals that lifetime.
+2. All other written tokens use the first entry. These are tokens with no reported lifetime, and tokens whose lifetime has no entry.
+3. When `cacheWrites` is absent or empty, written tokens use `inputPerMillion`.
+
+For example, a request writes 1,000,000 tokens and reports no lifetime. The input price is $1, and `cacheWrites` is `[{ ttl: '5m', inputPerMillion: 1.25 }, { ttl: '1h', inputPerMillion: 2 }]`. The writes cost $1.25.
+
+A runtime that calculates cost from the model definition uses [`cacheWritePrice`](/0.2.0/specification/models#41-token-pricing) instead. It **MUST NOT** combine prices from the two sources in one calculation.
 
 ## 6. Streaming
 
@@ -831,7 +849,7 @@ interface ProviderUsage {
   cachedTokens?: number;
   /** Prompt tokens written to the provider's prompt cache, never counted in cachedTokens */
   cacheWriteTokens?: number;
-  /** cacheWriteTokens split by cache lifetime, keyed by a duration such as '5m' or '1h' */
+  /** cacheWriteTokens split by cache lifetime (section 5.1), such as '5m' or '1h' */
   cacheWriteTokensByTtl?: Record<string, number>;
   cost?: number;
   /** The actual provider that fulfilled the request (e.g. 'google', 'anthropic') */
@@ -844,12 +862,12 @@ interface ProviderUsagePricing {
   inputPerMillion?: number;
   cachedInputPerMillion?: number;
   outputPerMillion?: number;
-  /** Prices of tokens written to the prompt cache, the default lifetime first */
+  /** Prices of tokens written to the prompt cache, the default lifetime first (section 5.1) */
   cacheWrites?: ProviderCacheWritePrice[];
 }
 
 interface ProviderCacheWritePrice {
-  /** Cache lifetime, such as '5m' or '1h'. Omitted when one price covers every write */
+  /** Cache lifetime (section 5.1), such as '5m' or '1h'. Omitted when one price covers every write */
   ttl?: string;
   inputPerMillion: number;
 }

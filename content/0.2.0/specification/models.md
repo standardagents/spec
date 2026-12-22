@@ -63,7 +63,7 @@ Pricing properties are used for cost tracking and reporting. All prices are expr
 | `inputPrice` | Cost for input/prompt tokens |
 | `outputPrice` | Cost for output/completion tokens |
 | `cachedPrice` | Cost for cached input tokens (when provider supports caching) |
-| `cacheWritePrice` | Cost for prompt tokens written to the provider's cache, in place of `inputPrice`. Writes cost `inputPrice` when this is omitted. |
+| `cacheWritePrice` | Cost for prompt tokens written to the provider's cache, in place of `inputPrice`. Applies to every cache lifetime. Writes cost `inputPrice` when this is omitted. |
 
 ### 4.2 Pricing Priority
 
@@ -71,6 +71,7 @@ Pricing configuration is optional. Providers **MAY** return pricing information 
 
 - Provider-reported pricing **SHOULD** take priority over static model configuration.
 - Static pricing serves as a fallback when provider pricing is unavailable.
+- [Cache write prices](/0.2.0/specification/providers#cache-write-prices) **MUST** come from the same source as the input price.
 - Implementations **MUST** restrict cost information to authorized parties.
 
 ## 5. Capabilities
