@@ -29,6 +29,7 @@ A model definition **MAY** include the following properties:
 | `inputPrice` | `number` | Cost per 1 million input tokens in USD. |
 | `outputPrice` | `number` | Cost per 1 million output tokens in USD. |
 | `cachedPrice` | `number` | Cost per 1 million cached input tokens in USD. |
+| `cacheWritePrice` | `number` | Cost per 1 million tokens written to the prompt cache in USD. |
 | `capabilities` | `ModelCapabilities` | Feature support and limits for this model. |
 | `providerOptions` | `InferProviderOptions<P>` | Provider-specific default options for this model. Type is inferred from the provider's schema. |
 | `providerTools` | `string[]` | Provider-embedded tools available for this model. |
@@ -62,6 +63,7 @@ Pricing properties are used for cost tracking and reporting. All prices are expr
 | `inputPrice` | Cost for input/prompt tokens |
 | `outputPrice` | Cost for output/completion tokens |
 | `cachedPrice` | Cost for cached input tokens (when provider supports caching) |
+| `cacheWritePrice` | Cost for prompt tokens written to the provider's cache, in place of `inputPrice`. Applies to every cache lifetime. Writes cost `inputPrice` when this is omitted. |
 
 ### 4.2 Pricing Priority
 
@@ -69,6 +71,7 @@ Pricing configuration is optional. Providers **MAY** return pricing information 
 
 - Provider-reported pricing **SHOULD** take priority over static model configuration.
 - Static pricing serves as a fallback when provider pricing is unavailable.
+- [Cache write prices](/0.2.0/specification/providers#cache-write-prices) **MUST** come from the same source as the input price.
 - Implementations **MUST** restrict cost information to authorized parties.
 
 ## 5. Capabilities
@@ -179,6 +182,7 @@ interface ModelDefinition<
   inputPrice?: number;
   outputPrice?: number;
   cachedPrice?: number;
+  cacheWritePrice?: number;
   capabilities?: ModelCapabilities;
   providerOptions?: InferProviderOptions<P>;
   providerTools?: string[];
