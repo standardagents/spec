@@ -357,6 +357,8 @@ interface ProviderResponse {
     totalTokens: number;
     reasoningTokens?: number;
     cachedTokens?: number;
+    cacheWriteTokens?: number;
+    cacheWriteTokensByTtl?: Record<string, number>;
     cost?: number;
   };
   metadata?: {
@@ -373,6 +375,20 @@ interface ProviderGeneratedImage {
   revisedPrompt?: string;
 }
 ```
+
+### 5.1 Prompt Cache Usage
+
+A model service can read part of a prompt from its cache and write another part to it, each at its own price. `promptTokens` counts the whole prompt, and these properties count parts of it:
+
+| Property | Semantics |
+|----------|-----------|
+| `cachedTokens` | Prompt tokens read from the cache. |
+| `cacheWriteTokens` | Prompt tokens written to the cache. A token counted here **MUST NOT** be counted in `cachedTokens`. |
+| `cacheWriteTokensByTtl` | `cacheWriteTokens` split by how long the service keeps the entry. Keys are durations such as `5m`, `30m`, or `1h`. |
+
+- When the model service reports how many tokens it wrote to its cache, the provider **SHOULD** set `cacheWriteTokens`, and **SHOULD** set `cacheWriteTokensByTtl` when the service reports the lifetimes.
+- When the service does not report the count, the provider **MUST** omit `cacheWriteTokens` rather than estimate it.
+- A runtime that calculates cost **MUST** price each prompt token once: as a cache read, as a cache write, or as ordinary input. Writes with no known price cost the input price.
 
 ## 6. Streaming
 
@@ -811,7 +827,12 @@ interface ProviderUsage {
   completionTokens: number;
   totalTokens: number;
   reasoningTokens?: number;
+  /** Prompt tokens read from the provider's prompt cache */
   cachedTokens?: number;
+  /** Prompt tokens written to the provider's prompt cache, never counted in cachedTokens */
+  cacheWriteTokens?: number;
+  /** cacheWriteTokens split by cache lifetime, keyed by a duration such as '5m' or '1h' */
+  cacheWriteTokensByTtl?: Record<string, number>;
   cost?: number;
   /** The actual provider that fulfilled the request (e.g. 'google', 'anthropic') */
   provider?: string;
@@ -823,6 +844,14 @@ interface ProviderUsagePricing {
   inputPerMillion?: number;
   cachedInputPerMillion?: number;
   outputPerMillion?: number;
+  /** Prices of tokens written to the prompt cache, the default lifetime first */
+  cacheWrites?: ProviderCacheWritePrice[];
+}
+
+interface ProviderCacheWritePrice {
+  /** Cache lifetime, such as '5m' or '1h'. Omitted when one price covers every write */
+  ttl?: string;
+  inputPerMillion: number;
 }
 
 // Messages
