@@ -279,20 +279,7 @@ effort-dependent token use and latency.
 			},
 			"openWeights": true,
 			"why": "Preferred specialist for security analysis, vulnerability review, and security-sensitive changes. Use the full GLM 5.4 model, not a Flash model.",
-			"alternatives": [
-				{
-					"name": "GLM 5.3",
-					"provider": "novita",
-					"model": "zai-org/glm-5.3",
-					"price": "1.40 / 4.40",
-					"modalities": {
-						"input": ["text"],
-						"output": ["text"]
-					},
-					"openWeights": true,
-					"note": "The previous pick, with more published security testing. Keep it when a validated text-only review workload favors it."
-				}
-			]
+			"alternatives": []
 		},
 		{
 			"category": "orchestrator",
@@ -312,20 +299,7 @@ effort-dependent token use and latency.
 			},
 			"openWeights": false,
 			"why": "Use when coordinating many agents, tools, dependencies, or work streams is the hard part.",
-			"alternatives": [
-				{
-					"name": "GPT-6.1 Sol",
-					"provider": "openai",
-					"model": "gpt-6.1-sol",
-					"price": "2.00 / 10.00",
-					"modalities": {
-						"input": ["text", "image", "file"],
-						"output": ["text"]
-					},
-					"openWeights": false,
-					"note": "The previous pick at the same price. Keep it when a validated workload favors it, such as answering questions about a code repository."
-				}
-			]
+			"alternatives": []
 		},
 		{
 			"category": "ui",
