@@ -10,10 +10,10 @@ One model is recommended in each category. The [Recommended Models](/models) pag
 | --- | --- | --- | --- |
 | Frontier | Claude Opus 5.6 | Anthropic: `claude-opus-5-6` | 4.00 / 20.00 |
 | Workhorse | GPT-6 Luna | OpenAI: `gpt-6-luna` | 0.10 / 0.50 |
-| Open-weight workhorse | DeepSeek V4.1 Flash 1017 | Novita: `deepseek/deepseek-v4.1-flash-1017` | 0.30 / 1.20 |
-| Code review | GLM 5.3 | Novita: `zai-org/glm-5.3` | 1.40 / 4.40 |
-| Orchestrator | GPT-6.1 Sol | OpenAI: `gpt-6.1-sol` | 2.00 / 10.00 |
-| UI and frontend | Claude Opus 5.5 | Anthropic: `claude-opus-5-5` | 4.00 / 20.00 |
+| Open-weight workhorse | DeepSeek V4.1 Flash 1214 | Novita: `deepseek/deepseek-v4.1-flash-1214` | 0.30 / 1.20 |
+| Code review | GLM 5.4 | Novita: `zai-org/glm-5.4` | 1.40 / 4.40 |
+| Orchestrator | GPT-6.2 Sol | OpenAI: `gpt-6.2-sol` | 2.00 / 10.00 |
+| UI and frontend | Claude Opus 5.6 | Anthropic: `claude-opus-5-6` | 4.00 / 20.00 |
 | Ultra-cheap | GPT-6 Luna | OpenAI: `gpt-6-luna` | 0.10 / 0.50 |
 | Decision | Jev | TypeSafe AI: `jev-latest` | 0.042 / 0.00 |
 | Image generation | Gemini 3 Pro Image Preview | Google: `gemini-3-pro-image-preview` | 2.00 / 12.00 text, 120.00 image out |
@@ -21,18 +21,18 @@ One model is recommended in each category. The [Recommended Models](/models) pag
 
 **Start non-coding work with GPT-6 Luna.** It is the default for cheap or small
 tasks: extraction, classification, summaries, tool calls, and focused
-subagents. Luna is not a coding model. DeepSeek V4.1 Flash 1017 is the other
-recommended low-cost option, and its weights are open. Use the dated 1017
+subagents. Luna is not a coding model. DeepSeek V4.1 Flash 1214 is the other
+recommended low-cost option, and its weights are open. Use the dated 1214
 snapshot; the undated `deepseek-v4.1-flash` is not recommended.
 
-Give difficult work, including coding, to Claude Opus 5.6. Use GLM 5.3 for code
-review and security tasks, and GPT-6.1 Sol when coordination is the hard part;
+Give difficult work, including coding and UI, to Claude Opus 5.6. Use GLM 5.4 for
+code review and security tasks, and GPT-6.2 Sol when coordination is the hard part;
 simple coordination still starts with Luna. These are task-selection
 recommendations, not automatic runtime fallbacks. Additional catalog entries
 below are alternatives, not the default recommendations.
 
 A model can be the pick in more than one category. GPT-6 Luna is also the
-ultra-cheap pick for high-volume simple work, with DeepSeek V4.1 Flash 1017 as
+ultra-cheap pick for high-volume simple work, with DeepSeek V4.1 Flash 1214 as
 the alternative. Use TypeSafe AI's Jev for the routing and yes-or-no decisions
 an agent makes between steps, and GPT-6.1 Terra to read images, screenshots,
 PDFs, and scanned documents.
@@ -40,7 +40,7 @@ PDFs, and scanned documents.
 Run `agents current-models` for this guide and
 `agents available-models --provider=<name>` to confirm availability and the exact
 ID on the provider you will use. IDs differ by provider: for example, OpenRouter
-uses `z-ai/glm-5.3`, while Novita uses `zai-org/glm-5.3`.
+uses `z-ai/glm-5.4`, while Novita uses `zai-org/glm-5.4`.
 
 All prices are in USD and shown as cost per 1M input tokens / 1M output tokens.
 
@@ -67,25 +67,27 @@ effort-dependent token use and latency.
 
 - First-party list prices are used where available.
 - Claude Opus 5.6 uses Anthropic's standard 4.00 / 20.00 list price, checked December 24, 2026. Cache reads are 0.20; cache writes are 5.00 (5 minutes) or 8.00 (1 hour); batch input/output is 50% off. Measure total task cost at the chosen effort rather than assuming every workload is cheaper than Opus 5.5.
-- Opus 5.6 requires 30-day retention unless the organization is eligible for zero data retention; check platform-specific requirements before switching. Adaptive thinking is always enabled, and safeguards can redirect some requests to permitted fallback models. Validate harness compatibility and refusal behavior; Opus 5.5 remains a frontier alternative and the UI pick.
-- Claude Fable 5.2 uses Anthropic's standard list price of 8.00 / 40.00; optional fast mode is 16.00 / 80.00. Cache and service-tier rates can differ. Artificial Analysis measured 26.54 per task and 41.6 minutes at Max, Default Fallback, versus Astra Max at 6.24 and 20.8 minutes; these are workload- and effort-specific measurements, not universal costs or latency.
+- Opus 5.6 requires 30-day retention unless the organization is eligible for zero data retention; check platform-specific requirements before switching. Adaptive thinking is always enabled, and safeguards can redirect some requests to permitted fallback models. Validate harness compatibility and refusal behavior; Opus 5.5 remains a frontier alternative.
+- Claude Fable 5.2 uses Anthropic's standard list price of 8.00 / 40.00; optional fast mode is 16.00 / 80.00. Cache and service-tier rates can differ. Artificial Analysis measured 32.67 per task and 51.3 minutes at Max, Default Fallback, versus GPT-6.3 Astra Max at 8.71 and 17.5 minutes (checked December 24, 2026); these are workload- and effort-specific measurements, not universal costs or latency.
 - Open-weight and aggregator-distributed models use representative public API pricing.
-- Recommended-model prices were checked on October 6, 2026: [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna), [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra), [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), and [Novita pricing](https://novita.ai/pricing) for GLM 5.3. DeepSeek V4.1 Flash 1017 was checked against Novita's model list on November 16, 2026. GPT-6.1 Terra (1.00 / 5.00) was checked against the Standard Agents pricing catalog on November 16, 2026. Listed rates are standard input/output rates; cache, long-context, service-tier, and routing charges can differ.
+- Recommended-model prices were checked on December 24, 2026 for [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol), and, against [Novita's model list](https://api.novita.ai/v3/openai/models), DeepSeek V4.1 Flash 1214 and GLM 5.4. [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) and [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) were checked on October 6, 2026. GPT-6.1 Terra (1.00 / 5.00) was checked against the Standard Agents pricing catalog on November 16, 2026. Listed rates are standard input/output rates; cache, long-context, service-tier, and routing charges can differ.
 - Jev bills input tokens only: 0.042 per 1M input tokens, and output is free. `jev-latest` is an alias, currently Jev 1.14 (`jev-1.14.0`); pin `jev-1.14.0` where a fixed version and price are required. Alias and price checked November 16, 2026 at [TypeSafe AI](https://docs.typesafe.ai/models).
 - Kimi K3 always reasons (`reasoning_effort` locked to max) and reasoning tokens bill as output tokens; cached input is 0.30.
 - Hy3 prices use the listed OpenRouter rate for `tencent/hy3` (first-party Tencent Cloud pricing is ~0.15 / 0.59).
 - MiniMax M3 doubles to 0.60 / 2.40 as a step function when a request's input crosses 512K tokens.
-- GLM 5.3 uses Novita's listed rate; the older GLM 4.7 Flash entry uses OpenRouter's listed rate. GLM 5.3 reasoning is always enabled; confirm supported reasoning options on your chosen provider.
+- GLM 5.4 uses Novita's listed rate, the same as GLM 5.3; the older GLM 4.7 Flash entry uses OpenRouter's listed rate. GLM 5.4 reasoning is always enabled, and Z.ai notes that it can fall into very long thinking loops, so set an output limit. Artificial Analysis measured 6.57 per task at Max, high for an open-weight model.
+- GPT-6.2 Sol costs the same as GPT-6.1 Sol. A request above 272,000 input tokens bills at the higher long-context rates.
+- A newer version of a listed model replaces the older one in every category unless there is a specific reason to hold it back, which the entry then states.
 - Nemotron prices use the listed OpenRouter rates for `nvidia/nemotron-3-ultra-550b-a55b` and `nvidia/nemotron-3-super-120b-a12b`.
 - `conversation` estimates how natural, coherent, and useful the model feels in multi-turn chat, separate from raw reasoning or coding strength.
 - `imageGeneration` measures native image-output capability, not just image understanding.
 
 ## Providers
 
-- OpenAI: GPT-6 Luna for cheap non-coding work, GPT-6.1 Terra for vision and documents, and GPT-6.1 Sol for coordination-heavy efforts. GPT-6 Astra is a frontier alternative.
-- Novita: Direct access to the recommended DeepSeek V4.1 Flash 1017 low-cost model and GLM 5.3 security specialist.
+- OpenAI: GPT-6 Luna for cheap non-coding work, GPT-6.1 Terra for vision and documents, and GPT-6.2 Sol for coordination-heavy efforts. GPT-6.3 Astra is a frontier alternative.
+- Novita: Direct access to the recommended DeepSeek V4.1 Flash 1214 low-cost model and GLM 5.4 security specialist.
 - TypeSafe AI: Jev, the recommended decision model.
-- Anthropic: Claude Opus 5.6 is the frontier default; Claude Opus 5.5 remains the pick for demanding UI work. Claude Fable 5.2 is an alternative for validated technical escalation workloads.
+- Anthropic: Claude Opus 5.6 is the frontier default and the pick for demanding UI work. Claude Fable 5.2 is an alternative for validated technical escalation workloads.
 - OpenRouter: Broad access across labs and alternate provider routes. Confirm model IDs, endpoint availability, and prices rather than assuming they match direct providers.
 - Google: Best for vision-heavy workflows, large context windows, and fast multimodal models that are cheap enough for broad deployment.
 - Cerebras: Best when raw speed matters most, especially for high-throughput inference and low-latency open-model serving.
@@ -179,17 +181,18 @@ effort-dependent token use and latency.
 						"output": ["text"]
 					},
 					"openWeights": false,
-					"note": "The previous frontier pick and current UI pick. Keep it when a validated workload, harness, or deployment requirement favors it."
+					"note": "The previous frontier and UI pick. Keep it when a validated workload, harness, or deployment requirement favors it."
 				},
 				{
-					"name": "GPT-6 Astra",
+					"name": "GPT-6.3 Astra",
 					"provider": "openai",
-					"model": "gpt-6-astra",
-					"price": "10.00 / 50.00",
+					"model": "gpt-6.3-astra",
+					"price": "8.00 / 40.00",
 					"modalities": {
 						"input": [
 							"text",
 							"image",
+							"audio",
 							"file"
 						],
 						"output": [
@@ -197,7 +200,7 @@ effort-dependent token use and latency.
 						]
 					},
 					"openWeights": false,
-					"note": "The previous frontier pick. Choose it when a workload measurably does better on it and the higher price is acceptable."
+					"note": "Choose it when a workload measurably does better on it and the higher price is acceptable."
 				},
 				{
 					"name": "Claude Fable 5.2",
@@ -241,9 +244,9 @@ effort-dependent token use and latency.
 		},
 		{
 			"category": "open_workhorse",
-			"name": "DeepSeek V4.1 Flash 1017",
+			"name": "DeepSeek V4.1 Flash 1214",
 			"provider": "novita",
-			"model": "deepseek/deepseek-v4.1-flash-1017",
+			"model": "deepseek/deepseek-v4.1-flash-1214",
 			"price": "0.30 / 1.20",
 			"modalities": {
 				"input": [
@@ -255,32 +258,34 @@ effort-dependent token use and latency.
 				]
 			},
 			"openWeights": true,
-			"why": "The recommended low-cost option with open weights, for focused agent and coding work. Use the dated 1017 snapshot; the undated deepseek-v4.1-flash is not recommended.",
+			"why": "The recommended low-cost option with open weights, for focused agent and coding work. Use the dated 1214 snapshot; the undated deepseek-v4.1-flash is not recommended.",
 			"alternatives": []
 		},
 		{
 			"category": "code_review",
-			"name": "GLM 5.3",
+			"name": "GLM 5.4",
 			"provider": "novita",
-			"model": "zai-org/glm-5.3",
+			"model": "zai-org/glm-5.4",
 			"price": "1.40 / 4.40",
 			"modalities": {
 				"input": [
-					"text"
+					"text",
+					"image",
+					"video"
 				],
 				"output": [
 					"text"
 				]
 			},
 			"openWeights": true,
-			"why": "Preferred specialist for security analysis, vulnerability review, and security-sensitive changes. Use the full GLM 5.3 model, not GLM 5.3 Flash.",
+			"why": "Preferred specialist for security analysis, vulnerability review, and security-sensitive changes. Use the full GLM 5.4 model, not a Flash model.",
 			"alternatives": []
 		},
 		{
 			"category": "orchestrator",
-			"name": "GPT-6.1 Sol",
+			"name": "GPT-6.2 Sol",
 			"provider": "openai",
-			"model": "gpt-6.1-sol",
+			"model": "gpt-6.2-sol",
 			"price": "2.00 / 10.00",
 			"modalities": {
 				"input": [
@@ -298,9 +303,9 @@ effort-dependent token use and latency.
 		},
 		{
 			"category": "ui",
-			"name": "Claude Opus 5.5",
+			"name": "Claude Opus 5.6",
 			"provider": "anthropic",
-			"model": "claude-opus-5-5",
+			"model": "claude-opus-5-6",
 			"price": "4.00 / 20.00",
 			"modalities": {
 				"input": [
@@ -336,9 +341,9 @@ effort-dependent token use and latency.
 			"why": "The cheapest recommended model, for high-volume extraction, classification, and other simple work. It is also the workhorse pick.",
 			"alternatives": [
 				{
-					"name": "DeepSeek V4.1 Flash 1017",
+					"name": "DeepSeek V4.1 Flash 1214",
 					"provider": "novita",
-					"model": "deepseek/deepseek-v4.1-flash-1017",
+					"model": "deepseek/deepseek-v4.1-flash-1214",
 					"price": "0.30 / 1.20",
 					"modalities": {
 						"input": [
@@ -350,7 +355,7 @@ effort-dependent token use and latency.
 						]
 					},
 					"openWeights": true,
-					"note": "Choose it when open weights matter. Use the dated 1017 snapshot."
+					"note": "Choose it when open weights matter. Use the dated 1214 snapshot."
 				}
 			]
 		},
@@ -421,31 +426,31 @@ effort-dependent token use and latency.
 			"model": "gpt-6-luna",
 			"bestFor": "Default for cheap and small non-coding tasks",
 			"price": "0.10 / 0.50",
-			"summary": "Start here for focused subagents, tool calls, classification, extraction, summaries, and everyday writing. It is not a coding model: give coding to Claude Opus 5.6 or DeepSeek V4.1 Flash 1017."
+			"summary": "Start here for focused subagents, tool calls, classification, extraction, summaries, and everyday writing. It is not a coding model: give coding to Claude Opus 5.6 or DeepSeek V4.1 Flash 1214."
 		},
 		{
-			"name": "DeepSeek V4.1 Flash 1017",
+			"name": "DeepSeek V4.1 Flash 1214",
 			"provider": "novita",
-			"model": "deepseek/deepseek-v4.1-flash-1017",
+			"model": "deepseek/deepseek-v4.1-flash-1214",
 			"bestFor": "Low-cost alternative for focused agent and coding work",
 			"price": "0.30 / 1.20",
-			"summary": "The other recommended low-cost option alongside Luna. Use the dated 1017 snapshot, not the undated deepseek-v4.1-flash. Measure the full workload cost, including cache hits and output length."
+			"summary": "The other recommended low-cost option alongside Luna. Use the dated 1214 snapshot, not the undated deepseek-v4.1-flash. Measure the full workload cost, including cache hits and output length."
 		},
 		{
-			"name": "GLM 5.3",
+			"name": "GLM 5.4",
 			"provider": "novita",
-			"model": "zai-org/glm-5.3",
+			"model": "zai-org/glm-5.4",
 			"bestFor": "Security work and security review",
 			"price": "1.40 / 4.40",
-			"summary": "Preferred specialist for security analysis, vulnerability review, and security-sensitive changes. Use the full GLM 5.3 model, not GLM 5.3 Flash. Reasoning is always enabled."
+			"summary": "Preferred specialist for security analysis, vulnerability review, and security-sensitive changes. Use the full GLM 5.4 model, not a Flash model. Reasoning is always enabled; set an output limit."
 		},
 		{
-			"name": "GPT-6 Astra",
+			"name": "GPT-6.3 Astra",
 			"provider": "openai",
-			"model": "gpt-6-astra",
+			"model": "gpt-6.3-astra",
 			"bestFor": "Frontier alternative for heavy work",
-			"price": "10.00 / 50.00",
-			"summary": "A frontier alternative to Claude Opus 5.6 for difficult reasoning, complex debugging, and heavy implementation. It costs more than twice as much, so choose it only where a workload measurably does better on it."
+			"price": "8.00 / 40.00",
+			"summary": "A frontier alternative to Claude Opus 5.6 for difficult reasoning, complex debugging, and heavy implementation. It costs twice as much, so choose it only where a workload measurably does better on it."
 		},
 		{
 			"name": "Claude Fable 5.2",
@@ -464,33 +469,33 @@ effort-dependent token use and latency.
 				]
 			},
 			"openWeights": false,
-			"summary": "Higher measured peak capability than Astra on the Artificial Analysis Intelligence Index, but max-effort runs used substantially more output tokens and took longer. Choose when difficult work warrants escalation; measure cost and latency at your chosen effort. Optional fast mode costs 16.00 / 80.00. Claude Opus 5.6 is the frontier default."
+			"summary": "Slightly above GPT-6.3 Astra on the Artificial Analysis Intelligence Index (62 to 61 at max effort), but those runs cost more than three times as much per task and took about three times as long. Choose when difficult work warrants escalation; measure cost and latency at your chosen effort. Optional fast mode costs 16.00 / 80.00. Claude Opus 5.6 is the frontier default."
 		},
 		{
 			"name": "Claude Opus 5.6",
 			"provider": "anthropic",
 			"model": "claude-opus-5-6",
-			"bestFor": "Frontier default for difficult reasoning and implementation",
+			"bestFor": "Frontier default, and the pick for demanding UI work",
 			"price": "4.00 / 20.00",
 			"modalities": {
 				"input": ["text", "image", "file"],
 				"output": ["text"]
 			},
 			"openWeights": false,
-			"summary": "Use for difficult reasoning, complex debugging, and heavy implementation. Stronger independent benchmark results than Opus 5.5 at the same standard token price; real task cost and tool behavior vary. Check retention eligibility, harness compatibility, and safeguards before migrating. UI remains on Opus 5.5 pending a separate category evaluation."
+			"summary": "Use for difficult reasoning, complex debugging, heavy implementation, and demanding UI work. Stronger independent benchmark results than Opus 5.5 at the same standard token price; real task cost and tool behavior vary. Check retention eligibility, harness compatibility, and safeguards before migrating."
 		},
 		{
 			"name": "Claude Opus 5.5",
 			"provider": "anthropic",
 			"model": "claude-opus-5-5",
-			"bestFor": "Specialist for demanding UI work, and frontier alternative",
+			"bestFor": "Frontier alternative",
 			"price": "4.00 / 20.00",
-			"summary": "Use for demanding UI work: design fidelity and visual refinement. The previous frontier pick; retain it for validated workloads or deployment requirements that favor it over Opus 5.6."
+			"summary": "The previous frontier and UI pick. Keep it for validated workloads or deployment requirements that favor it over Opus 5.6."
 		},
 		{
-			"name": "GPT-6.1 Sol",
+			"name": "GPT-6.2 Sol",
 			"provider": "openai",
-			"model": "gpt-6.1-sol",
+			"model": "gpt-6.2-sol",
 			"bestFor": "Very expensive specialist for coordination-heavy efforts",
 			"price": "2.00 / 10.00",
 			"summary": "Use when coordinating many agents, tools, dependencies, or work streams is the hard part. Simple routing and small coordination tasks still start with Luna."
