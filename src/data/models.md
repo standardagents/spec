@@ -1,6 +1,6 @@
 # Current Models
 
-Working snapshot of practical model tradeoffs. Recommendations updated November 16, 2026.
+Working snapshot of practical model tradeoffs. Recommendations updated December 24, 2026.
 
 ## Recommended models
 
@@ -8,7 +8,7 @@ One model is recommended in each category. The [Recommended Models](/models) pag
 
 | Category | Recommended model | Provider model ID | Price |
 | --- | --- | --- | --- |
-| Frontier | Claude Opus 5.5 | Anthropic: `claude-opus-5-5` | 4.00 / 20.00 |
+| Frontier | Claude Opus 5.6 | Anthropic: `claude-opus-5-6` | 4.00 / 20.00 |
 | Workhorse | GPT-6 Luna | OpenAI: `gpt-6-luna` | 0.10 / 0.50 |
 | Open-weight workhorse | DeepSeek V4.1 Flash 1017 | Novita: `deepseek/deepseek-v4.1-flash-1017` | 0.30 / 1.20 |
 | Code review | GLM 5.3 | Novita: `zai-org/glm-5.3` | 1.40 / 4.40 |
@@ -25,7 +25,7 @@ subagents. Luna is not a coding model. DeepSeek V4.1 Flash 1017 is the other
 recommended low-cost option, and its weights are open. Use the dated 1017
 snapshot; the undated `deepseek-v4.1-flash` is not recommended.
 
-Give difficult work, including coding, to Claude Opus 5.5. Use GLM 5.3 for code
+Give difficult work, including coding, to Claude Opus 5.6. Use GLM 5.3 for code
 review and security tasks, and GPT-6.1 Sol when coordination is the hard part;
 simple coordination still starts with Luna. These are task-selection
 recommendations, not automatic runtime fallbacks. Additional catalog entries
@@ -59,13 +59,15 @@ above take precedence over these older comparison scores.
 | 4 | State of the art |
 
 For especially difficult technical work, Claude Fable 5.2 (`claude-fable-5-2`)
-is a frontier alternative to Claude Opus 5.5, not the default. Its higher measured peak
-capability can justify escalation, but budget for effort-dependent token use
-and latency.
+is a frontier alternative to Claude Opus 5.6, not the default. Its technical
+strengths can justify escalation on validated workloads, but budget for
+effort-dependent token use and latency.
 
 ## Notes
 
 - First-party list prices are used where available.
+- Claude Opus 5.6 uses Anthropic's standard 4.00 / 20.00 list price, checked December 24, 2026. Cache reads are 0.20; cache writes are 5.00 (5 minutes) or 8.00 (1 hour); batch input/output is 50% off. Measure total task cost at the chosen effort rather than assuming every workload is cheaper than Opus 5.5.
+- Opus 5.6 requires 30-day retention unless the organization is eligible for zero data retention; check platform-specific requirements before switching. Adaptive thinking is always enabled, and safeguards can redirect some requests to permitted fallback models. Validate harness compatibility and refusal behavior; Opus 5.5 remains a frontier alternative and the UI pick.
 - Claude Fable 5.2 uses Anthropic's standard list price of 8.00 / 40.00; optional fast mode is 16.00 / 80.00. Cache and service-tier rates can differ. Artificial Analysis measured 26.54 per task and 41.6 minutes at Max, Default Fallback, versus Astra Max at 6.24 and 20.8 minutes; these are workload- and effort-specific measurements, not universal costs or latency.
 - Open-weight and aggregator-distributed models use representative public API pricing.
 - Recommended-model prices were checked on October 6, 2026: [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna), [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra), [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), and [Novita pricing](https://novita.ai/pricing) for GLM 5.3. DeepSeek V4.1 Flash 1017 was checked against Novita's model list on November 16, 2026. GPT-6.1 Terra (1.00 / 5.00) was checked against the Standard Agents pricing catalog on November 16, 2026. Listed rates are standard input/output rates; cache, long-context, service-tier, and routing charges can differ.
@@ -83,7 +85,7 @@ and latency.
 - OpenAI: GPT-6 Luna for cheap non-coding work, GPT-6.1 Terra for vision and documents, and GPT-6.1 Sol for coordination-heavy efforts. GPT-6 Astra is a frontier alternative.
 - Novita: Direct access to the recommended DeepSeek V4.1 Flash 1017 low-cost model and GLM 5.3 security specialist.
 - TypeSafe AI: Jev, the recommended decision model.
-- Anthropic: Claude Opus 5.5 is the frontier default and the pick for demanding UI work. Claude Fable 5.2 is the escalation above it.
+- Anthropic: Claude Opus 5.6 is the frontier default; Claude Opus 5.5 remains the pick for demanding UI work. Claude Fable 5.2 is an alternative for validated technical escalation workloads.
 - OpenRouter: Broad access across labs and alternate provider routes. Confirm model IDs, endpoint availability, and prices rather than assuming they match direct providers.
 - Google: Best for vision-heavy workflows, large context windows, and fast multimodal models that are cheap enough for broad deployment.
 - Cerebras: Best when raw speed matters most, especially for high-throughput inference and low-latency open-model serving.
@@ -94,7 +96,7 @@ and latency.
 
 ```json
 {
-	"updated": "2026-11-16",
+	"updated": "2026-12-24",
 	"categories": [
 		{
 			"id": "frontier",
@@ -150,9 +152,9 @@ and latency.
 	"recommendations": [
 		{
 			"category": "frontier",
-			"name": "Claude Opus 5.5",
+			"name": "Claude Opus 5.6",
 			"provider": "anthropic",
-			"model": "claude-opus-5-5",
+			"model": "claude-opus-5-6",
 			"price": "4.00 / 20.00",
 			"modalities": {
 				"input": [
@@ -165,8 +167,20 @@ and latency.
 				]
 			},
 			"openWeights": false,
-			"why": "The default for difficult reasoning, complex debugging, and heavy implementation. Developers currently prefer it for hard work, and it costs less than half as much as GPT-6 Astra.",
+			"why": "The default for difficult reasoning, complex debugging, and heavy implementation. Independent evaluations show stronger capability than Opus 5.5 at the same standard token price; validate task cost, retention requirements, and refusal behavior for your workload.",
 			"alternatives": [
+				{
+					"name": "Claude Opus 5.5",
+					"provider": "anthropic",
+					"model": "claude-opus-5-5",
+					"price": "4.00 / 20.00",
+					"modalities": {
+						"input": ["text", "image", "file"],
+						"output": ["text"]
+					},
+					"openWeights": false,
+					"note": "The previous frontier pick and current UI pick. Keep it when a validated workload, harness, or deployment requirement favors it."
+				},
 				{
 					"name": "GPT-6 Astra",
 					"provider": "openai",
@@ -407,7 +421,7 @@ and latency.
 			"model": "gpt-6-luna",
 			"bestFor": "Default for cheap and small non-coding tasks",
 			"price": "0.10 / 0.50",
-			"summary": "Start here for focused subagents, tool calls, classification, extraction, summaries, and everyday writing. It is not a coding model: give coding to Claude Opus 5.5 or DeepSeek V4.1 Flash 1017."
+			"summary": "Start here for focused subagents, tool calls, classification, extraction, summaries, and everyday writing. It is not a coding model: give coding to Claude Opus 5.6 or DeepSeek V4.1 Flash 1017."
 		},
 		{
 			"name": "DeepSeek V4.1 Flash 1017",
@@ -431,7 +445,7 @@ and latency.
 			"model": "gpt-6-astra",
 			"bestFor": "Frontier alternative for heavy work",
 			"price": "10.00 / 50.00",
-			"summary": "A frontier alternative to Claude Opus 5.5 for difficult reasoning, complex debugging, and heavy implementation. It costs more than twice as much, so choose it only where a workload measurably does better on it."
+			"summary": "A frontier alternative to Claude Opus 5.6 for difficult reasoning, complex debugging, and heavy implementation. It costs more than twice as much, so choose it only where a workload measurably does better on it."
 		},
 		{
 			"name": "Claude Fable 5.2",
@@ -450,15 +464,28 @@ and latency.
 				]
 			},
 			"openWeights": false,
-			"summary": "Higher measured peak capability than Astra on the Artificial Analysis Intelligence Index, but max-effort runs used substantially more output tokens and took longer. Choose when difficult work warrants escalation; measure cost and latency at your chosen effort. Optional fast mode costs 16.00 / 80.00. Claude Opus 5.5 is the frontier default."
+			"summary": "Higher measured peak capability than Astra on the Artificial Analysis Intelligence Index, but max-effort runs used substantially more output tokens and took longer. Choose when difficult work warrants escalation; measure cost and latency at your chosen effort. Optional fast mode costs 16.00 / 80.00. Claude Opus 5.6 is the frontier default."
+		},
+		{
+			"name": "Claude Opus 5.6",
+			"provider": "anthropic",
+			"model": "claude-opus-5-6",
+			"bestFor": "Frontier default for difficult reasoning and implementation",
+			"price": "4.00 / 20.00",
+			"modalities": {
+				"input": ["text", "image", "file"],
+				"output": ["text"]
+			},
+			"openWeights": false,
+			"summary": "Use for difficult reasoning, complex debugging, and heavy implementation. Stronger independent benchmark results than Opus 5.5 at the same standard token price; real task cost and tool behavior vary. Check retention eligibility, harness compatibility, and safeguards before migrating. UI remains on Opus 5.5 pending a separate category evaluation."
 		},
 		{
 			"name": "Claude Opus 5.5",
 			"provider": "anthropic",
 			"model": "claude-opus-5-5",
-			"bestFor": "Frontier default, and the specialist for demanding UI work",
+			"bestFor": "Specialist for demanding UI work, and frontier alternative",
 			"price": "4.00 / 20.00",
-			"summary": "The default for difficult reasoning, complex debugging, heavy implementation, and demanding UI work: design fidelity and visual refinement."
+			"summary": "Use for demanding UI work: design fidelity and visual refinement. The previous frontier pick; retain it for validated workloads or deployment requirements that favor it over Opus 5.6."
 		},
 		{
 			"name": "GPT-6.1 Sol",
